@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Model and Hugging Face cache
+.cache/
+.cache/huggingface/
+models/
+
+# Vector database
+vectorstore/
+chroma/
+
+# Temporary files
+*.log
+*.tmp
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploaded PDFs and test documents
+*.pdf
+
+# Test scripts
+test_*.py
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Vector database
+vectorstore/
+chroma/
+
+# Local PDFs
+*.pdf
+
+# IDE
+.vscode/
