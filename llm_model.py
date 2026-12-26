@@ -1,30 +1,98 @@
 
-from langchain_huggingface import HuggingFacePipeline
+import os
+import streamlit as st
+
+from groq import Groq
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 def load_llm():
 
-    llm = HuggingFacePipeline.from_model_id(
-        model_id="Qwen/Qwen2.5-1.5B-Instruct",
-        task="text-generation",
-        device=-1,
-        pipeline_kwargs={
-            "max_new_tokens": 96,
-            "do_sample": False,
-            "return_full_text": False
-        }
+    api_key = None
+
+    # First check Streamlit Cloud Secrets
+    try:
+        api_key = st.secrets.get("GROQ_API_KEY")
+    except Exception:
+        pass
+
+    # Otherwise use local .env
+    if not api_key:
+        api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("GROQ_API_KEY is not configured.")
+
+    return Groq(api_key=api_key)
+
+
+def generate_answer(client, context, question):
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+                You are a PDF question-answering assistant.
+                Answer using ONLY the provided context.
+                Do not use outside knowledge.
+                If the answer is not in the context, say:
+                I could not find this information in the provided PDF.
+                Keep answers concise and factual.
+                """
+            },
+            {
+                "role": "user",
+                "content": f"""
+                Context:
+                {context}
+
+                Question:
+                {question}
+                """
+            }
+        ],
+        temperature=0,
+        max_completion_tokens=256
     )
 
-    return llm
+    return response.choices[0].message.content
 
 
-if __name__ == "__main__":
+def generate_answer(client, context, question):
 
-    llm = load_llm()
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[
+            {
+                "role": "system",
+                "content": """
+                You are a PDF question-answering assistant.
 
-    response = llm.invoke(
-        "What is the purpose of a PDF chatbot?"
+                Answer using ONLY the provided context.
+                Do not use outside knowledge.
+                If the answer is not in the context, say:
+                I could not find this information in the provided PDF.
+
+                Keep answers concise and factual.
+                """
+            },
+            {
+                "role": "user",
+                "content": f"""
+                Context:
+                {context}
+
+                Question:
+                {question}
+                """
+            }
+        ],
+        temperature=0,
+        max_completion_tokens=256
     )
 
-    print("\nGenerated Answer:\n")
-    print(response)
-
+    return response.choices[0].message.content
