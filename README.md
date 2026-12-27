@@ -3,7 +3,8 @@
 An AI-powered **Retrieval-Augmented Generation (RAG)** application that allows users to upload multiple PDF documents, ask questions across them, and receive context-aware answers with source references.
 
 Built using **Python, LangChain, Hugging Face embeddings, ChromaDB, Groq, and Streamlit**, the application supports conversational follow-up questions and retrieves relevant information from uploaded documents.
-
+![image alt]()
+![image alt](https://github.com/AbhinavWIIRX/Document_Reader_RAG/blob/200526d505a86b0f7d886c588c62022813dca285/Screenshot%202026-12-27%20190018.png)
 ## 🚀 Live Demo
 
 **[Try the Multi-PDF Chatbot](https://document-reader-rag.streamlit.app/)**
