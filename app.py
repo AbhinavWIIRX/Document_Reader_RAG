@@ -11,7 +11,8 @@ from rag_pipeline import (
     create_qa_chain
 )
 
-from llm_model import load_llm
+
+
 
 
 # Page configuration
@@ -28,9 +29,6 @@ def get_embeddings():
     return create_embeddings()
 
 
-@st.cache_resource
-def get_llm():
-    return load_llm()
 
 
 # Session state
@@ -118,13 +116,11 @@ with st.sidebar:
 
                     # Store retriever separately for source documents
                     st.session_state.retriever = vectorstore.as_retriever(
-                        search_kwargs={"k": 2}
+                        search_kwargs={"k": 4}
                     )
 
-                with st.spinner("Loading Qwen and preparing chatbot..."):
-                    llm = get_llm()
-                    qa_chain = create_qa_chain(vectorstore, llm)
-
+                with st.spinner("Connecting to Groq and preparing chatbot..."):
+                        qa_chain = create_qa_chain(vectorstore)
                 st.session_state.qa_chain = qa_chain
                 st.session_state.chat_history = []
                 st.session_state.processed_files = processed_names
@@ -139,6 +135,8 @@ if st.session_state.processed_files:
     for filename in st.session_state.processed_files:
         st.write(f"📄 {filename}")
 
+
+# Chat interface
 
 # Chat interface
 st.divider()
@@ -165,50 +163,57 @@ else:
     question = st.chat_input("Ask a question about your PDFs...")
 
     if question:
+
         st.session_state.chat_history.append({
             "role": "user",
             "content": question
         })
 
-    with st.chat_message("user"):
-        st.markdown(question)
+        with st.chat_message("user"):
+            st.markdown(question)
 
-    with st.chat_message("assistant"):
-        with st.spinner("Searching documents and generating answer..."):
-            try:
-                # Generate answer
-                answer = st.session_state.qa_chain.invoke(question)
+        with st.chat_message("assistant"):
 
-                # Retrieve source documents separately
-                source_docs = st.session_state.retriever.invoke(question)
+            with st.spinner("Searching documents and generating answer..."):
 
-                # Collect PDF names and page numbers
-                sources = []
+                try:
+                    # Get previous conversation (exclude the current question)
+                    previous_history = st.session_state.chat_history[:-1]
 
-                for doc in source_docs:
-                    filename = doc.metadata.get("source", "Unknown PDF")
-                    page = doc.metadata.get("page", "Unknown")
+                    # Generate answer using PDF context and conversation history
+                    answer = st.session_state.qa_chain.invoke({
+                        "question": question,
+                        "chat_history": previous_history
+                    })
 
-                    if isinstance(page, int):
-                        page += 1
+                    source_docs = st.session_state.retriever.invoke(question)
 
-                    source = f"PDF: {filename} | Page: {page}"
+                    sources = []
 
-                    if source not in sources:
-                        sources.append(source)
+                    for doc in source_docs:
+                        filename = doc.metadata.get("source", "Unknown PDF")
+                        page = doc.metadata.get("page", "Unknown")
 
-                st.markdown(answer)
+                        if isinstance(page, int):
+                            page += 1
 
-                if sources:
-                    with st.expander("View Sources"):
-                        for source in sources:
-                            st.write(f"📄 {source}")
+                        source = f"PDF: {filename} | Page: {page}"
 
-                st.session_state.chat_history.append({
-                    "role": "assistant",
-                    "content": answer,
-                    "sources": sources
-                })
+                        if source not in sources:
+                            sources.append(source)
 
-            except Exception as e:
-                st.error(f"An error occurred: {e}")
+                    st.markdown(answer)
+
+                    if sources:
+                        with st.expander("View Sources"):
+                            for source in sources:
+                                st.write(f"📄 {source}")
+
+                    st.session_state.chat_history.append({
+                        "role": "assistant",
+                        "content": answer,
+                        "sources": sources
+                    })
+
+                except Exception as e:
+                    st.error(f"An error occurred: {e}")
