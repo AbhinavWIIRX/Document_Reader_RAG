@@ -1,43 +1,65 @@
+# 📚 Multi-PDF Chatbot | RAG, LangChain & Groq
 
-# 📚 Multi-PDF Chatbot using RAG, LangChain & Hugging Face
+An AI-powered **Retrieval-Augmented Generation (RAG)** application that allows users to upload multiple PDF documents, ask questions across them, and receive context-aware answers with source references.
 
-An AI-powered PDF Question Answering application that allows users to upload multiple PDF documents and ask questions about their content.
+Built using **Python, LangChain, Hugging Face embeddings, ChromaDB, Groq, and Streamlit**, the application supports conversational follow-up questions and retrieves relevant information from uploaded documents.
 
-The application uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate answers using a Hugging Face language model.
+## 🚀 Live Demo
 
-## 🚀 Features
+**[Try the Multi-PDF Chatbot](https://document-reader-rag.streamlit.app/)**
 
-- Upload multiple PDF documents.
-- Extract and split PDF text into chunks.
-- Generate semantic embeddings using Sentence Transformers.
-- Store and retrieve document chunks using ChromaDB.
-- Ask questions across multiple uploaded PDFs.
-- Generate answers using Qwen2.5-1.5B-Instruct.
-- Display source PDF names and page numbers.
-- Interactive Streamlit interface.
+## ✨ Features
+
+- **Multi-PDF Upload:** Upload and process multiple PDF documents simultaneously.
+- **Document Processing:** Extract text and split documents into overlapping chunks.
+- **Semantic Search:** Generate embeddings using Sentence Transformers.
+- **Vector Database:** Store and retrieve document chunks using ChromaDB.
+- **Context-Aware Q&A:** Ask questions across multiple uploaded PDFs.
+- **Conversational Memory:** Maintain context from previous interactions for follow-up questions.
+- **Query Rewriting:** Convert follow-up questions into standalone queries to improve retrieval.
+- **Source References:** Display the source PDF filename and page number.
+- **AI-Powered Responses:** Generate grounded answers using the Groq API.
+- **Interactive Interface:** Chat with your documents through Streamlit.
 
 ## 🛠️ Technology Stack
 
-- Python
-- Streamlit
-- LangChain
-- Hugging Face Transformers
-- Qwen2.5-1.5B-Instruct
-- Sentence Transformers
-- ChromaDB
-- PyTorch
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| LLM Framework | LangChain |
+| LLM Inference | Groq API |
+| Language Model | `openai/gpt-oss-20b` |
+| Embedding Model | `sentence-transformers/all-MiniLM-L6-v2` |
+| Vector Database | ChromaDB |
+| PDF Processing | PyPDF |
+| Machine Learning | Hugging Face Sentence Transformers |
 
-## 🏗️ Project Structure
+## 🏗️ RAG Architecture
+
+The application follows a Retrieval-Augmented Generation pipeline:
+
+1. **PDF Upload:** Users upload one or more PDF files.
+2. **Text Extraction:** Extract document text using PDF loaders.
+3. **Text Chunking:** Split extracted text into manageable chunks.
+4. **Embedding Generation:** Convert text chunks into vector embeddings.
+5. **Vector Storage:** Store embeddings in ChromaDB.
+6. **Query Processing:** Rewrite follow-up questions when necessary.
+7. **Information Retrieval:** Retrieve the most relevant document chunks.
+8. **Answer Generation:** Send retrieved context and conversation history to the Groq LLM.
+9. **Source Display:** Show the document names and page numbers used for the answer.
+
+## 📂 Project Structure
 
 ```text
 Document_Reader_RAG/
 │
-├── app.py
-├── rag_pipeline.py
-├── llm_model.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── app.py              # Streamlit application
+├── rag_pipeline.py     # RAG pipeline and retrieval logic
+├── llm_model.py        # Groq LLM integration
+├── requirements.txt    # Project dependencies
+├── .gitignore
+└── README.md
 ```
 
 ## ⚙️ Run Locally
@@ -45,7 +67,7 @@ Document_Reader_RAG/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/AbhinavWIIRX/Document_Reader_RAG.git
 cd Document_Reader_RAG
 ```
 
@@ -57,7 +79,7 @@ python -m venv env
 
 ### 3. Activate the environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\env\Scripts\Activate.ps1
@@ -69,28 +91,51 @@ Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 5. Run the application
+### 5. Configure the Groq API key
+
+Create a `.env` file in the project root directory:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Get an API key from [Groq Console](https://console.groq.com/).
+
+**Important:** Never commit your `.env` file or expose your API key publicly.
+
+### 6. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-## 🤖 Language Model
+Open the local URL displayed in your terminal.
 
-The application uses:
+## ☁️ Deployment
 
-`Qwen/Qwen2.5-1.5B-Instruct`
+The application is deployed using **Streamlit Community Cloud**.
 
-The model runs locally through Hugging Face Transformers.
+- Hosting: Streamlit Community Cloud
+- Source Code: GitHub
+- LLM Inference: Groq API
+- API credentials: Streamlit Secrets
 
-## 📌 Project Status
+## 🔮 Future Improvements
 
-Local application implemented and tested with multiple PDF documents.
-
-Cloud deployment is planned.
+- Persistent vector database storage.
+- Chat history export.
+- Improved document processing for scanned PDFs.
+- Support for additional document formats.
+- Enhanced retrieval and response evaluation.
 
 ## 👨‍💻 Author
 
-Abhinav Kaushik
+**Abhinav Kaushik**
 
-GitHub: https://github.com/AbhinavWIIRX
+- GitHub: [AbhinavWIIRX](https://github.com/AbhinavWIIRX)
+- Project Repository: [Document_Reader_RAG](https://github.com/AbhinavWIIRX/Document_Reader_RAG)
+- Live Application: [Multi-PDF Chatbot](https://document-reader-rag.streamlit.app/)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
